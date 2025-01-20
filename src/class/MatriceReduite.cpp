@@ -109,13 +109,10 @@ private:
     }
 
 public:
-    // Constructeur
     MatriceReduite(const string &mot) : mot(mot) {
         construireMatrice(); // Construire la matrice avec le mot
         reduireMatrice();    // Réduire la matrice à la taille minimale
     }
-
-    // Fonction pour afficher la matrice
     void afficherMatrice() const {
         for (const auto &ligne : matrice) {
             for (char c : ligne) {
@@ -124,8 +121,6 @@ public:
             cout << endl;
         }
     }
-
-    // Afficher les points de départ et d'arrivée
     void afficherPoints() const {
         cout << "Point de départ : (" << point_depart.first << ", " << point_depart.second << ")" << endl;
         cout << "Point d'arrivée : (" << point_arrivee.first << ", " << point_arrivee.second << ")" << endl;
