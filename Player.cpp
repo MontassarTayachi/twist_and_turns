@@ -23,8 +23,9 @@ public:
     // Constructor
     Player(const string& playerName, Grille gril, Graph graph1, Grille_data donne)
         : name(playerName), grille(gril), graph(graph1), data(donne), score(0), Win(0), classement(0) {
-            
+        chemin = "";  
         position = -1;
+        
     }
 
     // Function to check if the player has won
