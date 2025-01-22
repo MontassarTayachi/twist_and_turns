@@ -30,6 +30,7 @@ int main() {
     }
 
     Grille_data data(Contexte, nb_mots);
+    data.displaySelectedWords();
     string chaines;
     vector<donne> mots = data.getMots();
     for (int i = 0; i < nb_mots; i++) {
@@ -49,13 +50,21 @@ int main() {
     cout << "Votre objectif est d'atteindre la destination en formant des mots valides." << endl;
 
     // Boucle principale du jeu
+     myGrille.afficherPoints();
     while (!player.setWin()) {
         // Afficher la grille actuelle
         cout << "Voici la grille actuelle : " << endl;
-        myGrille.afficherPoints(); // Assurez-vous que la méthode afficher() existe dans Grille
+        // Assurez-vous que la méthode afficher() existe dans Grille
         myGrille.displayGrille(); // Assurez-vous que la méthode displayGrille() existe dans Grille
         // Entrée utilisateur : chemin à parcourir
         cout << "Entrez les coordonnées des cases que vous souhaitez parcourir (format x1 y1 x2 y2 ...): ";
+        cout<<"Taper 1 pour avoir un indice si non Taper 0"<<endl;
+        int indice;
+        cin >> indice;
+        if (indice == 1)
+        {
+            cout << player.getIndice() << endl;
+        }
         vector<pair<int, int>> chemin;
         string input;
         getline(cin >> ws, input); // Lecture avec espaces
@@ -88,11 +97,11 @@ int main() {
     cout << "taper 0 pour fermer" << endl;
     int fermer;
     cin >> fermer;
-   while (fermer != 0)
-   {
-         cout << "taper 0 pour fermer" << endl;
-         cin >> fermer;
-   }
+    while (fermer != 0)
+    {
+            cout << "taper 0 pour fermer" << endl;
+            cin >> fermer;
+    }
    
     return 0;
 }

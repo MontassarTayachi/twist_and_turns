@@ -98,9 +98,9 @@ bool Graph::isVisited(int sommet) {
     return Visted[sommet];
 }
 
-bool Graph::isAPath(string path) {
+bool Graph::isAPath(vector<int> path) {
     for (int i = 0; i < path.size() - 1; i++) {
-        if (!isEdge(path[i] - '0', path[i + 1] - '0')) {
+        if (!isEdge(path[i], path[i + 1])) {
             return false;
         }
     }

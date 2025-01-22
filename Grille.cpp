@@ -24,9 +24,16 @@ void Grille::afficherPoints() const {
 }
 
 void Grille::displayGrille() const {
-    for (const auto& row : grille) {
-        for (char cell : row) {
-            std::cout << cell << " ";
+    std::cout << "   ";
+    for (size_t j = 0; j < grille[0].size(); ++j) {
+        std::cout << j << " ";
+    }
+    std::cout << std::endl;
+
+    for (size_t i = 0; i < grille.size(); ++i) {
+        std::cout << i << "  ";
+        for (size_t j = 0; j < grille[i].size(); ++j) {
+            std::cout << grille[i][j] << " ";
         }
         std::cout << std::endl;
     }

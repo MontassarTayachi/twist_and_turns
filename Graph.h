@@ -33,7 +33,7 @@ public:
     bool isVisited(int sommet);
 
     // Vérifie si un chemin donné est valide
-    bool isAPath(string path);
+    bool isAPath(vector<int> path);
 
     // Trouve tous les chemins entre deux sommets
     vector<vector<int>> findAllPaths(int start, int end);
