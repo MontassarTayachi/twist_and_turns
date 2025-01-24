@@ -26,44 +26,55 @@ void MatriceReduite::construireMatrice() {
     // Initialisation de la génération aléatoire
     srand(time(0));
 
-    // Choisir une case de départ aléatoire
-    int x = rand() % taille;
-    int y = rand() % taille;
-    point_depart = {x, y}; // Enregistrer le point de départ
+    bool motPlace = false;
+    while (!motPlace) {
+        // Réinitialiser la matrice
+        for (auto &ligne : matrice) {
+            fill(ligne.begin(), ligne.end(), '-');
+        }
 
-    // Placer le premier caractère du mot
-    matrice[x][y] = mot[0];
+        // Choisir une case de départ aléatoire
+        int x = rand() % taille;
+        int y = rand() % taille;
+        point_depart = {x, y}; // Enregistrer le point de départ
 
-    // Parcourir les caractères restants du mot
-    for (size_t i = 1; i < mot.length(); ++i) {
-        // Trouver toutes les positions voisines valides
-        vector<pair<int, int>> positionsValides;
-        for (const auto &dir : directions) {
-            int nx = x + dir.first;
-            int ny = y + dir.second;
-            if (estValide(nx, ny, taille)) {
-                positionsValides.emplace_back(nx, ny);
+        // Placer le premier caractère du mot
+        matrice[x][y] = mot[0];
+
+        // Parcourir les caractères restants du mot
+        motPlace = true;
+        for (size_t i = 1; i < mot.length(); ++i) {
+            // Trouver toutes les positions voisines valides
+            vector<pair<int, int>> positionsValides;
+            for (const auto &dir : directions) {
+                int nx = x + dir.first;
+                int ny = y + dir.second;
+                if (estValide(nx, ny, taille)) {
+                    positionsValides.emplace_back(nx, ny);
+                }
             }
+
+            // Si aucune position voisine valide n'est trouvée, recommencer
+            if (positionsValides.empty()) {
+                motPlace = false;
+                break;
+            }
+
+            // Choisir une position voisine valide aléatoire
+            auto [nx, ny] = positionsValides[rand() % positionsValides.size()];
+
+            // Placer le caractère suivant du mot
+            matrice[nx][ny] = mot[i];
+
+            // Mettre à jour la position courante
+            x = nx;
+            y = ny;
         }
 
-        // Si aucune position voisine valide n'est trouvée, retourner une erreur
-        if (positionsValides.empty()) {
-            cout << "Impossible de placer le mot \"" << mot << "\" dans la matrice." << endl;
-            return;
+        if (motPlace) {
+            point_arrivee = {x, y}; // Enregistrer le point d'arrivée
         }
-
-        // Choisir une position voisine valide aléatoire
-        auto [nx, ny] = positionsValides[rand() % positionsValides.size()];
-
-        // Placer le caractère suivant du mot
-        matrice[nx][ny] = mot[i];
-
-        // Mettre à jour la position courante
-        x = nx;
-        y = ny;
     }
-
-    point_arrivee = {x, y}; // Enregistrer le point d'arrivée
 }
 
 // Réduit la matrice à sa taille minimale contenant le mot
