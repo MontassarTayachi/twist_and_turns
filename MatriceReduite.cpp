@@ -13,6 +13,80 @@ const vector<pair<int, int>> directions = {
     {-1, -1}, {-1, 1}, {1, -1}, {1, 1} // Diagonales
 };
 
+bool MatriceReduite::canPlaceWord(const vector<vector<char>> &grid, const string &word, int row, int col, int dr, int dc) {
+    int rows = grid.size();
+    int cols = grid[0].size();
+
+    for (char c : word) {
+        if (row < 0 || row >= rows || col < 0 || col >= cols || (grid[row][col] != '-' && grid[row][col] != c)) {
+            return false;
+        }
+        row += dr;
+        col += dc;
+    }
+    return true;
+}
+
+// Place un mot dans la grille dans une direction donnée
+void MatriceReduite::placeWord(vector<vector<char>> &grid, const string &word, int row, int col, int dr, int dc) {
+    for (char c : word) {
+        grid[row][col] = c;
+        row += dr;
+        col += dc;
+    }
+}
+bool MatriceReduite::solveWordPlacement(vector<string> &words, vector<vector<char>> &grid, pair<int, int> &startPoint, pair<int, int> &endPoint) {
+    // Position initiale
+    int row = 0, col = 0;
+    int directionIndex = 0;
+
+    for (size_t i = 0; i < words.size(); ++i) {
+        const string &word = words[i];
+        bool placed = false;
+
+        // Essaye de placer le mot dans toutes les directions possibles
+        for (int attempt = 0; attempt < directions.size(); ++attempt) {
+            int dr = directions[directionIndex].first;
+            int dc = directions[directionIndex].second;
+
+            if (canPlaceWord(grid, word, row, col, dr, dc)) {
+                if (i == 0) {
+                    startPoint = {row, col}; // Enregistre le point de départ du premier mot
+                }
+
+                placeWord(grid, word, row, col, dr, dc);
+
+                // Met à jour la position pour commencer après le dernier caractère du mot
+                row += (word.length() - 1) * dr;
+                col += (word.length() - 1) * dc;
+
+                // Si c'est le dernier mot, enregistre le point de fin
+                if (i == words.size() - 1) {
+                    endPoint = {row, col};
+                }
+
+                // Avance d'une case dans la direction actuelle pour éviter de réutiliser la même position
+                row += dr;
+                col += dc;
+
+                // Change de direction pour le prochain mot
+                directionIndex = (directionIndex + 1) % directions.size();
+                placed = true;
+                break;
+            }
+
+            // Essaye la prochaine direction
+            directionIndex = (directionIndex + 1) % directions.size();
+        }
+
+        if (!placed) {
+            return false; // Impossible de placer le mot
+        }
+    }
+
+    return true;
+}
+
 // Vérifie si une position est valide
 bool MatriceReduite::estValide(int x, int y, int taille) {
     return x >= 0 && x < taille && y >= 0 && y < taille && matrice[x][y] == '-';
@@ -20,14 +94,16 @@ bool MatriceReduite::estValide(int x, int y, int taille) {
 
 // Construire la matrice du labyrinthe
 void MatriceReduite::construireMatrice() {
-    int taille = max(3, static_cast<int>(mot.length()));
-    matrice = vector<vector<char>>(taille, vector<char>(taille, '-'));
+      int taille = max(3, static_cast<int>(mot.length()));
+      matrice = vector<vector<char>>(taille, vector<char>(taille, '-'));
 
+    if(shema_difficulte){
+        
     // Initialisation de la génération aléatoire
-    srand(time(0));
+         srand(time(0));
 
     bool motPlace = false;
-    while (!motPlace) {
+         while (!motPlace) {
         // Réinitialiser la matrice
         for (auto &ligne : matrice) {
             fill(ligne.begin(), ligne.end(), '-');
@@ -75,7 +151,17 @@ void MatriceReduite::construireMatrice() {
             point_arrivee = {x, y}; // Enregistrer le point d'arrivée
         }
     }
+       
+    }
+   else{
+        if (!solveWordPlacement(mots, matrice, point_depart, point_arrivee)) {
+        cerr << "Impossible de placer les mots dans la matrice." << endl;
+        exit(1);
+        }  
+       
+   }
 }
+
 
 // Réduit la matrice à sa taille minimale contenant le mot
 void MatriceReduite::reduireMatrice() {
@@ -113,7 +199,10 @@ void MatriceReduite::reduireMatrice() {
     matrice = matriceReduite;
 }
 
-MatriceReduite::MatriceReduite(const string &mot) : mot(mot) {
+MatriceReduite::MatriceReduite(const  vector<string> &mots,bool shema_difficulte ) : mots(mots), shema_difficulte(shema_difficulte) {
+    for(const string &mot : mots) {
+        this->mot += mot;
+    }
     construireMatrice(); // Construire la matrice avec le mot
     reduireMatrice();    // Réduire la matrice à la taille minimale
 }

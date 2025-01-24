@@ -13,13 +13,17 @@ private:
     pair<int, int> point_depart;
     pair<int, int> point_arrivee;
     string mot;
+    bool shema_difficulte;
+    vector<string> mots;
 
     bool estValide(int x, int y, int taille);
     void construireMatrice();
     void reduireMatrice();
-
-public:
-    MatriceReduite(const string &mot);
+    bool canPlaceWord(const vector<vector<char>> &grid, const string &word, int row, int col, int dr, int dc);
+    void placeWord(vector<vector<char>> &grid, const string &word, int row, int col, int dr, int dc);
+    bool solveWordPlacement(vector<string> &words, vector<vector<char>> &grid, pair<int, int> &startPoint, pair<int, int> &endPoint);
+  public:
+    MatriceReduite(const  vector<string> &mots, bool shema_difficulte);
     void afficherMatrice() const;
     void afficherPoints() const;
     void getMatrice(vector<vector<char>> &matrice);

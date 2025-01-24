@@ -16,9 +16,10 @@ using namespace std;
 
 class Grille {
 private:
-    int Difficulte;                       // Niveau de difficulté
+    int Difficulte;
+    bool shema_difficulte ;                      // Niveau de difficulté
     vector<vector<char>> grille;          // Grille 2D de caractères
-    string data;                          // Données d'entrée
+    vector<string>  data;                          // Données d'entrée
     pair<int, int> point_depart;          // Point de départ
     pair<int, int> point_arrivee;         // Point d'arrivée
 
@@ -30,7 +31,7 @@ private:
 
 public:
     // Constructeur
-    Grille(int Difficulte, string data);
+    Grille(int Difficulte, vector<string>  data, bool shema_difficulte);
 
     // Destructeur
 

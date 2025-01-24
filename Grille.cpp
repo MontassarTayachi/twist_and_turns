@@ -10,8 +10,8 @@
 #include <random>
 #include "MatriceReduite.h"
 
-Grille::Grille(int Difficulte, std::string data) : Difficulte(Difficulte), data(data) {
-    MatriceReduite matrice(data);
+Grille::Grille(int Difficulte, std::vector<string>  data,bool shema_difficulte) : Difficulte(Difficulte), data(data), shema_difficulte(shema_difficulte) {
+    MatriceReduite matrice(data, shema_difficulte);
     matrice.getMatrice(grille); 
     matrice.getPointDepart(point_depart);
     matrice.getPointArrivee(point_arrivee);

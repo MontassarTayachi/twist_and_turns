@@ -31,15 +31,15 @@ int main() {
 
     Grille_data data(Contexte, nb_mots);
     data.displaySelectedWords();
-    string chaines;
-    vector<donne> mots = data.getMots();
+     vector<donne> mots_data = data.getMots();
+     vector<string> mots;
     for (int i = 0; i < nb_mots; i++) {
-        chaines += mots[i].nom;
+        mots.push_back(mots_data[i].nom);
     }
       int Difficulte ;
         cout << "Entrez la difficulté: ";
         cin >> Difficulte;
-        Grille myGrille(Difficulte,chaines);
+        Grille myGrille(Difficulte,mots,false);
         Graph myGraph(myGrille.getGrille());
     string playerName;
     cout << "Entrez votre nom : ";
