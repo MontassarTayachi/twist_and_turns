@@ -155,3 +155,6 @@ void Graph::findAllPathsUtil(int current, int destination, vector<bool>& visited
  int Graph::getnumVertices(){
      return numVertices;
  }
+ void Graph::setUnVisted(int sommet){
+     Visted[sommet] = 0;
+ }

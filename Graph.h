@@ -23,7 +23,7 @@ public:
     int getnumVertices();
     // Méthodes d'affichage
     void diplays();
-
+    void setUnVisted(int sommet);
     // Méthodes pour vérifier ou manipuler les arêtes
     bool isEdge(int v1, int v2);
     bool isEdge(pair<int, int> v1, pair<int, int> v2);

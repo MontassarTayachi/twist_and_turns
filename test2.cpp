@@ -1,35 +1,79 @@
 #include "DataSelect.h"
 #include <iostream>
+#include <conio.h> // Pour _getch() et la gestion des touches
+#include "Labyrinthe.h"
+#include "PlayerLabyrinthe.h"
 using namespace std;
+#include <string>
+void clearScreen() {
+    // Fonction pour nettoyer l'écran
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+}
 
 int main() {
-    cout << "Sélectionnez un thème :" << endl;
-    cout << "1. Actors_Theme" << endl;
-    cout << "2. Countries_Theme" << endl;
-    cout << "3. Famous_Monuments_Theme" << endl;
-    cout << "4. Films_Theme" << endl;
-    cout << "5. Football_Players_Theme" << endl;
-    cout << "6. Nature_Theme" << endl;
-    cout << "7. Singers_Theme" << endl;
-    cout << "8. Space_Theme" << endl;
-    cout << "9. Technology_Theme" << endl;
+    int contexte;
+    cout << "Enter the contexte: \n Taper 1 pour Actors Theme . \n  Taper 2 pour Countries Theme . \n Taper 3 pour Famous Monuments Theme . \n Taper 4 pour Films Theme . \n Taper 5 pour Football Players Theme . \n Taper 6 pour Nature Theme . \n Taper 7 pour Singers Theme . \n  Taper 8 pour Space Theme . \n Taper 9 pour Technology Theme . \n ";   
+    cin >> contexte;
+    cout << "Taper Votre Nom : ";
+    string playerName;
+    cin >> playerName;
 
-    cout << "Entrez le contexte : ";
-    int Contexte;
-    cin >> Contexte;
+    PlayerLabyrinthe player(20, 20, contexte, playerName);
 
-    cout << "Entrez la longueur maximale des mots : ";
-    int longeurMots;
-    cin >> longeurMots;
-
-    // Créer un objet DataSelect
-    DataSelect data(Contexte, longeurMots);
-    vector<string> mots = data.getSelectData();
-
-    // Afficher les mots sélectionnés
-    cout << "Mots sélectionnés :" << endl;
-    for (const auto &mot : mots) {
-        cout << mot << endl;
+    while (true) {
+        clearScreen(); // Nettoyer l'écran à chaque itération
+        Labyrinthe labyrinthe = player.getLabyrinthe();
+        labyrinthe.afficherMatrice();
+        cout << "Utilisez les flèches pour vous déplacer, ou les combinaisons pour les mouvements diagonaux :\n";
+        cout << " - Haut gauche (W)\n - Haut droite (E)\n - Bas gauche (Z)\n - Bas droite (C)\n";
+        cout << "Appuyez sur 'Q' pour quitter.\n";
+        cout << "Votre position actuelle est : " << player.getPosition().first << ", " << player.getPosition().second << endl;
+        cout <<"Taper 1 pour valider le mot \n";
+        cout << "Selected Mot : " << player.getSelectedMot() << endl;  
+        // Capture des touches avec _getch()
+        char key = _getch();
+        switch (key) {
+            case 72: // Flèche haut
+                player.moveUp();
+                break;
+            case 80: // Flèche bas
+                player.moveDown();
+                break;
+            case 75: // Flèche gauche
+                player.moveLeft();
+                break;
+            case 77: // Flèche droite
+                player.moveRight();
+                break;
+            case 'w': // Diagonale haut-gauche
+            case 'W':
+                player.moveUpLeft();
+                break;
+            case 'e': // Diagonale haut-droite
+            case 'E':
+                player.moveUpRight();
+                break;
+            case 'z': // Diagonale bas-gauche
+            case 'Z':
+                player.moveDownLeft();
+                break;
+            case 'c': // Diagonale bas-droite
+            case 'C':
+                player.moveDownRight();
+                break;
+            case '1':
+                player.ValidPathMot();
+                break;    
+            case 'q': // Quitter le jeu
+            case 'Q':
+                return 0;
+            default:
+                break; // Ignore les autres touches
+        }
     }
 
     return 0;
