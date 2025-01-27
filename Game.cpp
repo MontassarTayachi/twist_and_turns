@@ -39,7 +39,16 @@ int main() {
       int Difficulte ;
         cout << "Entrez la difficulté: ";
         cin >> Difficulte;
-        Grille myGrille(Difficulte,mots,false);
+        cout << "Entrez le schéma de difficulté: \n1. True\n2. False\n";
+        bool shema_difficulte;
+        int shema;
+        cin >> shema;
+        if (shema == 1) {
+            shema_difficulte = true;
+        } else {
+            shema_difficulte = false;
+        }
+        Grille myGrille(Difficulte,mots,shema_difficulte);
         Graph myGraph(myGrille.getGrille());
     string playerName;
     cout << "Entrez votre nom : ";

@@ -146,6 +146,12 @@ void Graph::findAllPathsUtil(int current, int destination, vector<bool>& visited
         }
     }
 
-    path.pop_back();
     visited[current] = false;
+    path.pop_back();
 }
+ vector<vector<int>> Graph::getAdjMatrix(){
+     return adjMatrix;
+ }
+ int Graph::getnumVertices(){
+     return numVertices;
+ }

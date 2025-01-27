@@ -20,7 +20,7 @@ private:
 public:
     // Constructeur prenant une grille comme paramètre
     Graph(vector<vector<char>> Grille);
-
+    int getnumVertices();
     // Méthodes d'affichage
     void diplays();
 
@@ -40,7 +40,7 @@ public:
 
     // Méthodes pour obtenir les indices ou sommets de la grille
     int getsommet(int i, int j);
-    
+    vector<vector<int>>getAdjMatrix();
     pair<int, int> getij(int sommet);
 };
 
