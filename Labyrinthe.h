@@ -20,6 +20,7 @@ enum Cell {
     END = 3,
     VISITED = 4,
     ENCOUR = 5,
+    INDICE=6,
 };
 class Labyrinthe {
 public:
@@ -40,6 +41,7 @@ public:
     void setUnVisted(int x, int y);
     void setEnVisite(int x, int y);
     void setRetour(int x, int y);
+    void setIndice(int x, int y);
    private:
     int width;
     int height;

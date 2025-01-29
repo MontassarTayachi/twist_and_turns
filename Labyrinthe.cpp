@@ -326,8 +326,9 @@ void setBackground(const string& color) {
         cout << "\033[40m"; // Noir (par défaut)
     }else if (color == "green") {
         cout << "\033[42m";} // Vert
-
-}
+        else if (color == "yellow") {
+        cout << "\033[43m";} // Jaune
+    }
 
 // Fonction pour réinitialiser la couleur
 void resetColor() {
@@ -357,6 +358,10 @@ void Labyrinthe::afficherMatrice() {
                     setBackground("green"); // En visite (fond jaune)
                     cout << " " <<matrice[i][j]<<" ";           // Deux espaces pour une cellule
                 }
+                else if (maze[i][j] == INDICE) {
+                    setBackground("yellow"); // En visite (fond jaune)
+                    cout << " " <<matrice[i][j]<<" ";           // Deux espaces pour une cellule
+                }
             }
             resetColor(); // Réinitialiser la couleur après chaque ligne
             cout << endl; // Passer à la ligne suivante
@@ -375,4 +380,7 @@ void Labyrinthe::setEnVisite(int x, int y) {
 }
 void Labyrinthe::setRetour(int x, int y) {
     maze[x][y] = PATH;
+}
+void Labyrinthe::setIndice(int x, int y) {
+    maze[x][y] = INDICE;
 }

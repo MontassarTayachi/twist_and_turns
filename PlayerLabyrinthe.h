@@ -27,6 +27,9 @@ public:
     void ValidPathMot();
     Labyrinthe getLabyrinthe();
     pair<int, int> getPosition() { return position; }
+    int getWin() { return Win; }
+    int getScore() { return score; }
+    void afficherIndice();
 
 private:
     string name;
@@ -34,6 +37,7 @@ private:
     Labyrinthe labyrinthe;
     Graph graph;
     int Win;
+    int nbIndice;
     pair<int, int> position;
     int classement;
     vector<pair<int, int>> sausChemins;

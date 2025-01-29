@@ -22,9 +22,9 @@ int main() {
     string playerName;
     cin >> playerName;
 
-    PlayerLabyrinthe player(20, 20, contexte, playerName);
+    PlayerLabyrinthe player(30, 30, contexte, playerName);
 
-    while (true) {
+    while (player.getWin() == 0) {
         clearScreen(); // Nettoyer l'écran à chaque itération
         Labyrinthe labyrinthe = player.getLabyrinthe();
         labyrinthe.afficherMatrice();
@@ -33,6 +33,8 @@ int main() {
         cout << "Appuyez sur 'Q' pour quitter.\n";
         cout << "Votre position actuelle est : " << player.getPosition().first << ", " << player.getPosition().second << endl;
         cout <<"Taper 1 pour valider le mot \n";
+        cout <<"Taper 2 pour afficher un indice \n";
+        cout << "Score : " << player.getScore() << endl;
         cout << "Selected Mot : " << player.getSelectedMot() << endl;  
         // Capture des touches avec _getch()
         char key = _getch();
@@ -71,9 +73,20 @@ int main() {
             case 'q': // Quitter le jeu
             case 'Q':
                 return 0;
+            case '2':
+                player.afficherIndice();
+                break;                
             default:
                 break; // Ignore les autres touches
         }
+    }
+    if (player.getWin() == 1) {
+        clearScreen(); // Nettoyer l'écran à chaque itération
+        Labyrinthe labyrinthe = player.getLabyrinthe();
+        labyrinthe.afficherMatrice();
+        cout << "Bravo " << playerName << " vous avez gagné !" << endl;
+    } else {
+        cout << "Désolé " << playerName << " vous avez perdu !" << endl;
     }
 
     return 0;
