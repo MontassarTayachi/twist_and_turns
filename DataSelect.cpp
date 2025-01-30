@@ -27,14 +27,14 @@ DataSelect::DataSelect(int Contexte, int longeurMots) {
     }
 
     // Lire les noms depuis le fichier
-    vector<string> names = readWordsFromFile(path);
+    vector<string> noms = readWordsFromFile(path);
 
     // Trier les mots par longueur décroissante pour faciliter la sélection
-    sort(names.begin(), names.end(), [](const string& a, const string& b) {
+    sort(noms.begin(), noms.end(), [](const string& a, const string& b) {
         return a.length() > b.length();
     });
 
-    SelectData = selectWordsOptimized(names, longeurMots);
+    SelectData = selectWordsOptimized(noms, longeurMots);
 
     // Ajouter des espaces si la longueur cible n'est pas atteinte
     int currentLength = 0;
@@ -60,26 +60,26 @@ DataSelect::DataSelect(int Contexte, int longeurMots) {
 
 // Méthode pour lire les mots depuis un fichier CSV
 vector<string> DataSelect::readWordsFromFile(const string &filePath) {
-    vector<string> names;
+    vector<string> noms;
     ifstream file(filePath);
 
     if (!file.is_open()) {
         cerr << "Erreur : impossible d'ouvrir le fichier " << filePath << endl;
-        return names;
+        return noms;
     }
 
     string line;
     while (getline(file, line)) {
         stringstream ss(line);
-        string name;
-        // Lire la première colonne (Name)
-        if (getline(ss, name, ',')) {
-            names.push_back(name);
+        string nom;
+        // Lire la première colonne (nom)
+        if (getline(ss, nom, ',')) {
+            noms.push_back(nom);
         }
     }
 
     file.close();
-    return names;
+    return noms;
 }
 
 // Méthode optimisée pour sélectionner des mots

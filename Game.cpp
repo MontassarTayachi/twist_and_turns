@@ -2,24 +2,28 @@
 #include <vector>
 #include <utility>
 #include <string>
-#include "Player.cpp"
+#include "Player.h"
 #include "Grille_data.h"
 #include "Grille.h"
 #include "Graph.h"
-
+#include <conio.h>
 using namespace std;
+
+void clearScreen() {
+    // Fonction pour nettoyer l'écran
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+}
 
 int main() {
     int Contexte;
     int nb_mots;
 
-    cout << "Entrez le contexte: \n1. Football Players\n2. International Actors\n3. International Singers\n";
+     cout << "Enter the contexte: \n Taper 1 pour Actors Theme . \n  Taper 2 pour Countries Theme . \n Taper 3 pour Famous Monuments Theme . \n Taper 4 pour Films Theme . \n Taper 5 pour Football Players Theme . \n Taper 6 pour Nature Theme . \n Taper 7 pour Singers Theme . \n  Taper 8 pour Space Theme . \n Taper 9 pour Technology Theme . \n ";   
     cin >> Contexte;
-
-    if (Contexte < 1 || Contexte > 3) {
-        cerr << "Invalid context selected. Exiting." << endl;
-        return 1;
-    }
 
     cout << "Entrez le nombre de mots: ";
     cin >> nb_mots;
@@ -54,63 +58,72 @@ int main() {
     cout << "Entrez votre nom : ";
     cin >> playerName;
     Player player(playerName, myGrille, myGraph, data);
-
-    cout << "Bienvenue dans le jeu, " << playerName << "!" << endl;
-    cout << "Votre objectif est d'atteindre la destination en formant des mots valides." << endl;
-
-    // Boucle principale du jeu
-     myGrille.afficherPoints();
-    while (!player.setWin()) {
-        // Afficher la grille actuelle
-        cout << "Voici la grille actuelle : " << endl;
-        // Assurez-vous que la méthode afficher() existe dans Grille
-        myGrille.displayGrille(); // Assurez-vous que la méthode displayGrille() existe dans Grille
-        // Entrée utilisateur : chemin à parcourir
-        cout << "Entrez les coordonnées des cases que vous souhaitez parcourir (format x1 y1 x2 y2 ...): ";
-        cout<<"Taper 1 pour avoir un indice si non Taper 0"<<endl;
-        int indice;
-        cin >> indice;
-        if (indice == 1)
-        {
-            cout << player.getIndice() << endl;
+     while (player.getWin() == 0) {
+        clearScreen(); // Nettoyer l'écran à chaque itération
+        Grille Grille = player.getGrille();
+        Grille.displayGrille();
+        cout << "Utilisez les flèches pour vous déplacer, ou les combinaisons pour les mouvements diagonaux :\n";
+        cout << " - Haut gauche (W)\n - Haut droite (E)\n - Bas gauche (Z)\n - Bas droite (C)\n";
+        cout << "Appuyez sur 'Q' pour quitter.\n";
+        cout << "Votre position actuelle est : " << player.getPosition().first << ", " << player.getPosition().second << endl;
+        cout <<"Taper 1 pour valider le mot \n";
+        cout <<"Taper 2 pour afficher un indice \n";
+        cout << "Score : " << player.getScore() << endl;
+        if(player.getNbIndice() != 0) {
+            cout << "Indice : " << player.getIndice() << endl;
         }
-        vector<pair<int, int>> chemin;
-        string input;
-        getline(cin >> ws, input); // Lecture avec espaces
-
-        // Conversion de l'entrée en vecteur de paires
-        stringstream ss(input);
-        int x, y;
-        while (ss >> x >> y) {
-            chemin.emplace_back(x, y);
+         cout << "Selected Mot : " << player.getSelectedMot() << endl;  
+        // Capture des touches avec _getch()
+        char key = _getch();
+        switch (key) {
+            case 72: // Flèche haut
+                player.moveUp();
+                break;
+            case 80: // Flèche bas
+                player.moveDown();
+                break;
+            case 75: // Flèche gauche
+                player.moveLeft();
+                break;
+            case 77: // Flèche droite
+                player.moveRight();
+                break;
+            case 'w': // Diagonale haut-gauche
+            case 'W':
+                player.moveUpLeft();
+                break;
+            case 'e': // Diagonale haut-droite
+            case 'E':
+                player.moveUpRight();
+                break;
+            case 'z': // Diagonale bas-gauche
+            case 'Z':
+                player.moveDownLeft();
+                break;
+            case 'c': // Diagonale bas-droite
+            case 'C':
+                player.moveDownRight();
+                break;
+            case '1':
+                 player.ValidPathMot();
+                break;    
+            case 'q': // Quitter le jeu
+            case 'Q':
+                return 0;
+            case '2':
+                cout << player.getIndice() << endl;
+                break;                
+            default:
+                break; // Ignore les autres touches
         }
-
-        // Appel de la méthode de déplacement
-        player.deplacer(chemin);
-
-        // Afficher le score actuel
-        cout << "Score actuel : " << player.getScore() << endl;
-
-        // Vérification de la victoire
-        if (player.setWin()) {
-            cout << "Félicitations, vous avez gagné !" << endl;
-            break;
-        }
-
-        cout << "Continuez à explorer et à former des mots valides." << endl;
     }
-
-    // Affichage final du score
-    cout << "Merci d'avoir joué, " << playerName << "!" << endl;
-    cout << "Votre score final est : " << player.getScore() << endl;
-    cout << "taper 0 pour fermer" << endl;
-    int fermer;
-    cin >> fermer;
-    while (fermer != 0)
-    {
-            cout << "taper 0 pour fermer" << endl;
-            cin >> fermer;
+    clearScreen();
+    if(player.getWin() == 1) {
+        cout << "Félicitations,"<<player.getName() <<"vous avez trouvé tous les mots !" << endl;
+        cout << "Votre score final est de : " << player.getScore() << endl;
+    } else {
+        cout << "Vous avez quitté le jeu. Votre score final est de : " << player.getScore() << endl;
     }
-   
+     
     return 0;
 }

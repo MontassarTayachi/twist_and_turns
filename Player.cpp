@@ -1,97 +1,122 @@
-#include <string>
+#include "Player.h"
+#include <iostream>
 #include <iostream>
 #include <vector>
-#include "Grille.h"
-#include "Graph.h"
-#include "Grille_data.h"
-#include <list>
-using namespace std;
-
-class Player {
-private:
-    string name;
-    int score;
-    Grille grille;
-    Graph graph;
-    int Win;
-    int position;
-    int classement;
-    int numero_mot;
-    int nb_indice;
-    vector<int> chemin; // Changed from char to string for concatenation
-    Grille_data data;
-
-public:
-    // Constructor
-    Player(const string& playerName, Grille gril, Graph graph1, Grille_data donne)
-        : name(playerName), grille(gril), graph(graph1), data(donne), score(0), Win(0), classement(0) { 
-        position = -1;
+#include <stack>
+#include <cstdlib>
+#include <ctime>
+// Constructeur
+Player::Player(const string& playerName, Grille gril, Graph graph1, Grille_data donne)
+        : name(playerName), grille(gril), graph(graph1), data(donne), score(0), Win(0) { 
+        position = grille.getPointDepart();
         numero_mot = 0;  
         nb_indice = 0;
+        sausChemins.push_back(position);
     }
-
-    // Function to check if the player has won
-    bool setWin() {
-        if (position == graph.getsommet(grille.getPointArrivee().first, grille.getPointArrivee().second)) {
+bool Player::setWin() {
+        if (position == grille.getPointArrivee()) {
             Win = 1;
             return true;
         }
         return false;
+    }   
+int Player::getScore() const {
+        return score;
     }
- 
+void Player::move(int deltaX, int deltaY) {
+    int newX = position.first + deltaX;
+    int newY = position.second + deltaY;
 
-    // Function to move the player along a path
+    if (grille.isValid(newX, newY)) {
+        pair<int, int> newPos = {newX, newY};
+        // Vérification pour le retour en arrière
+        if (position != grille.getPointDepart() && 
+            !sausChemins.empty() && sausChemins.size() > 1 && sausChemins[sausChemins.size() - 2] == newPos) {
+            
+            graph.setUnVisted(graph.getsommet(position.first, position.second));
+            grille.setRetour(position.first, position.second);
+            sausChemins.pop_back();
+            position = newPos;
+            score -= 1;
+            return;
+        }
+          if (position != grille.getPointDepart() && !validPath.empty() && newPos == validPath.back().back() &&
+            sausChemins.size()==1) {
+            sausChemins.clear();
+            numero_mot--;
+            nb_indice = 0;
+            for (const auto& chemin : validPath.back()) {
+                sausChemins.push_back(chemin);
+                grille.setEnVisite(chemin.first, chemin.second);
+                score -= 1;
+            }
+            graph.setUnVisted(graph.getsommet(position.first, position.second));
+            grille.setRetour(position.first, position.second);
+            position = newPos;
 
-  void deplacer(const vector<pair<int, int>>& cheminInput) {
-    string mot = "";
-    vector<int> sommetVisite;
-
-    for (const auto& point : cheminInput) {
-        int sommet = graph.getsommet(point.first, point.second);
-
-        // Vérifier si le sommet est déjà visité
-        if (graph.isVisited(sommet)) {
-            cout << "Le sommet est déjà visité : " << sommet << endl;
             return;
         }
 
-        sommetVisite.push_back(sommet);
-        mot += grille.getGrille()[point.first][point.second]; // Construction du mot
-    }
-
-    // Validation du chemin et du mot
-    vector<int> Newchema = chemin;
-    //add les valeur dans le sommetVisite dans new chemin
-    for (int i = 0; i < sommetVisite.size(); i++) {
-        Newchema.push_back(sommetVisite[i]);
-    }
-    if (graph.isAPath(Newchema)) {
-        if (data.motExiste(mot)) {
-            // Marquer les sommets comme visités
-            for (const auto& sommet : sommetVisite) {
-                graph.setVisited(sommet);
-            }
-
-            score += mot.size()*10; // Augmenter le score en fonction de la longueur du mot
-            chemin = Newchema; // Mettre à jour le chemin
-            position = graph.getsommet(cheminInput.back().first, cheminInput.back().second); // Mettre à jour la position
-            cout << "Le mot existe : " << mot << endl;
-            pair<int, int> point = graph.getij(position);
-            nb_indice = 0;
-            numero_mot++;
-            cout << "Position actuelle : " << point.first << ", " << point.second << endl;
-        } else {
-            cout << "Le mot n'existe pas : " << mot << endl;
+        // Vérification des conditions de déplacement
+        int sommet = graph.getsommet(newX, newY);
+        if (graph.isVisited(sommet) || !graph.isEdge(graph.getsommet(position.first, position.second), sommet)) {
+            return;
         }
-    } else {
-       cout << "Le chemin n'est pas valide." << endl;
-    }
-}
 
-    int getScore() const {
-        return score;
+        // Mise à jour de la position
+        position = newPos;
+        graph.setVisited(sommet);
+        sausChemins.push_back(position);
+        grille.setEnVisite(position.first, position.second);
+        score += 1;
     }
-    string getIndice(){
+}  
+void Player::moveUp() {
+    move(-1, 0);
+}
+void Player::moveDown() {
+    move(1, 0);
+}
+void Player::moveLeft() {
+    move(0, -1);
+}
+void Player::moveRight() {
+    move(0, 1);
+}
+void Player::moveUpRight() {
+    move(-1, 1);
+}
+void Player::moveUpLeft() {
+    move(-1, -1);
+}
+void Player::moveDownRight() {
+    move(1, 1);
+}
+void Player::moveDownLeft() {
+    move(1, -1);
+}
+void Player::ValidPathMot() {
+    vector<donne> mots = data.getMots();
+    string selectmot;
+    for (pair<int, int> chemin : sausChemins) {
+        vector<vector<char>> grille = this->grille.getGrille();
+        selectmot += grille[chemin.first][chemin.second];
+    }
+    if (selectmot == mots[numero_mot].nom) {
+        validPath.push_back(sausChemins);
+        score += selectmot.size()*10;
+        numero_mot++;
+        nb_indice = 0;
+        for(int i = 0; i < sausChemins.size(); i++) {
+            this->grille.setVisted(sausChemins[i].first, sausChemins[i].second);
+        }
+        if(sausChemins.back() == grille.getPointArrivee()) {
+            Win = 1;
+        }
+        sausChemins.clear();       
+    } 
+}
+ string Player::getIndice(){
     vector<donne> mots = data.getMots();
     nb_indice++;
     switch (nb_indice) {
@@ -106,6 +131,14 @@ public:
                 return mots[numero_mot].indice3;
             default:
                 return "Tous les indices pour ce mot ont été utilisés.";
-        } 
-     }
-};
+        }
+ }
+   string Player::getSelectedMot(){
+    vector<vector<char>> grille = this->grille.getGrille();
+    string selectmot;
+    for (pair<int, int> chemin : sausChemins) {
+        selectmot += grille[chemin.first][chemin.second];
+    }
+    return selectmot;
+   }
+// Fin de la classe Player

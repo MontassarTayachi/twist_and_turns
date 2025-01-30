@@ -13,19 +13,38 @@ using namespace std;
 Grille_data::Grille_data(int Contexte, int Nb_mots) : Contexte(Contexte) {
     switch (Contexte) {
         case 1:
-            loadWordsFromCSV("football_players.csv", Nb_mots);
+            loadWordsFromCSV("./data/Actors_Theme.csv", Nb_mots);
             break;
         case 2:
-            loadWordsFromCSV("international_actors.csv", Nb_mots);
+            loadWordsFromCSV("/data/Countries_Theme.csv", Nb_mots);
             break;
         case 3:
-            loadWordsFromCSV("international_singers.csv", Nb_mots);
+            loadWordsFromCSV("./data/Famous_Monuments_Theme.csv", Nb_mots);
             break;
+        case 4:
+            loadWordsFromCSV("./data/Films_Theme.csv", Nb_mots);
+            break;
+        case 5:
+            loadWordsFromCSV("./data/Football_Players_Theme.csv", Nb_mots);
+            break;
+        case 6:
+            loadWordsFromCSV("./data/Nature_Theme.csv", Nb_mots);
+            break;
+        case 7:
+            loadWordsFromCSV("./data/Singers_Theme.csv", Nb_mots);
+            break;
+        case 8:
+            loadWordsFromCSV("./data/Space_Theme.csv", Nb_mots);
+            break;
+        case 9:
+            loadWordsFromCSV("./data/Technology_Theme.csv", Nb_mots);
+            break;
+
         default:
-            cerr << "Invalid context. Defaulting to Football Players." << endl;
-            loadWordsFromCSV("football_players.csv", Nb_mots);
+            loadWordsFromCSV("./data/Actors_Theme.csv", Nb_mots);
             break;
     }
+    
 }
 
 // Charge les mots à partir d'un fichier CSV
