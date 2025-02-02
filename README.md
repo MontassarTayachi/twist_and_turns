@@ -20,6 +20,7 @@ Pour compiler et exécuter ce projet, vous aurez besoin des éléments suivants 
 - **Un compilateur C++** supportant au moins la norme C++11 (par exemple, g++).
 - **Système d'exploitation** : Windows, Linux ou MacOS.
 - **Un terminal ou IDE** permettant d'exécuter des commandes.
+- **Données du jeu** : Téléchargez les données nécessaires à partir de ce [lien Google Drive](https://drive.google.com/drive/folders/1cw_DTk6qgihNFY8EhrVJlMisJIjB32Ka?usp=drive_link) et placez-les dans le dossier `output`.
 
 ---
 
@@ -80,7 +81,7 @@ Voici un aperçu des fichiers inclus dans ce projet :
 - Grille.cpp             : Gestion des grilles dans GameWord.
 - Player.cpp             : Gestion des joueurs dans GameWord.
 - Grille_data.cpp        : Données spécifiques pour les grilles.
-- output/                : Dossier où les exécutables seront générés.
+- output/                : Dossier où les exécutables seront générés et où placer les données du jeu.
 ```
 
 ---
