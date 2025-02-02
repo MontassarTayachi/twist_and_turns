@@ -384,3 +384,12 @@ void Labyrinthe::setRetour(int x, int y) {
 void Labyrinthe::setIndice(int x, int y) {
     maze[x][y] = INDICE;
 }
+void Labyrinthe::ClearIndice(){
+    for (size_t i = 0; i < maze.size(); i++) {
+        for (size_t j = 0; j < maze[i].size(); j++) {
+            if (maze[i][j] == INDICE) {
+                maze[i][j] = PATH;
+            }
+        }
+    }
+}

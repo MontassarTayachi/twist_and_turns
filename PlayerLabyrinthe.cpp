@@ -107,9 +107,7 @@ PlayerLabyrinthe::PlayerLabyrinthe(int width, int height, int contexte, string p
 PlayerLabyrinthe::~PlayerLabyrinthe() {}
 
 // Getter pour le labyrinthe
-Labyrinthe PlayerLabyrinthe::getLabyrinthe() {
-    return labyrinthe;
-}
+
 string trim(const string& str) {
     size_t start = str.find_first_not_of(" \t\n\r\f\v"); // Trouve le premier caractère non espace
     size_t end = str.find_last_not_of(" \t\n\r\f\v");   // Trouve le dernier caractère non espace
@@ -167,43 +165,80 @@ string PlayerLabyrinthe::getSelectedMot(){
     }
     return word;
 }
- void PlayerLabyrinthe::afficherIndice() {
-    nbIndice++;
-    int Indice = nbIndice; // Nombre de cases à afficher comme indice
-    vector<vector<pair<int, int>>> validChemins = labyrinthe.getValidChemins();
-    vector<vector<pair<int, int>>> MotsPath = labyrinthe.getCheminMots();
-    pair<int, int> lastPosition = sausChemins.empty() ? labyrinthe.getStartPoint() : sausChemins.back();
+std::vector<std::pair<int, int>> extractSubVector(const std::vector<std::pair<int, int>>& vec, size_t startIndex) {
+    if (startIndex >= vec.size()) {
+        return {}; // Retourner un vecteur vide si l'indice est hors limites
+    }
+    return std::vector<std::pair<int, int>>(vec.begin() + startIndex, vec.end());
+}
 
-    // Fonction lambda pour trouver un chemin contenant la position actuelle
-    auto findPath = [&](const vector<vector<pair<int, int>>>& paths) -> vector<pair<int, int>> {
-        for (const auto& chemin : paths) {
-            for (size_t i = 0; i < chemin.size(); i++) {
-                if (chemin[i] == lastPosition) {
-                    // Retourner le chemin à partir de cette position
-                    return vector<pair<int, int>>(chemin.begin() + i, chemin.end());
-                }
-            }
-        }
-        return {}; // Aucun chemin trouvé
-    };
-
-    // Chercher un chemin valide ou des mots
-    vector<pair<int, int>> pathToReveal = validPath.empty() ? findPath(validChemins) : findPath(MotsPath);
-
-    if (pathToReveal.empty() && !validChemins.empty()) {
-        // Si aucun chemin trouvé, prendre le premier chemin valide par défaut
-        pathToReveal = validChemins[0];
+void PlayerLabyrinthe::afficherIndice() {
+    std::vector<std::vector<std::pair<int, int>>> validChemins = labyrinthe.getValidChemins();
+    std::vector<std::vector<std::pair<int, int>>> MotsPath = labyrinthe.getCheminMots();
+    std::pair<int, int> lastPosition  ;
+    if(sausChemins.size() > 1){
+        lastPosition = sausChemins[0];
+    }
+    else if (validPath.size() > 0){
+        lastPosition = validPath.back().back();
+    }
+    else{
+        lastPosition = labyrinthe.getStartPoint();
+    }
+    // Cas où la position actuelle est le point de départ
+    if (lastPosition == labyrinthe.getStartPoint()&& sausChemins.size() == 1) {
+        labyrinthe.ClearIndice();
+            labyrinthe.setIndice(validChemins[0][1].first, validChemins[0][1].second);
+        return;
     }
 
-    int revealedCount = 0; // Compteur pour limiter les indices affichés
+    // Recherche de la première occurrence de la position actuelle dans les chemins valides
+    bool found = false;
+    std::vector<std::pair<int, int>> cheminIndice;
 
-    // Révéler les indices jusqu'à la limite
-    for (int i = 1; i < pathToReveal.size() && revealedCount < Indice; i++) {
-        pair<int, int> next = pathToReveal[i];
-        // Vérifier si la case a déjà été visitée
-        if (find(sausChemins.begin(), sausChemins.end(), next) == sausChemins.end()) {
-            labyrinthe.setIndice(next.first, next.second);
-            revealedCount++;
+    for (const auto& chemin : validChemins) {
+        for (size_t j = 0; j < chemin.size(); j++) {
+            if (chemin[j] == lastPosition) {
+                
+                    cheminIndice = extractSubVector(chemin, j);
+                
+                found = true;
+                break;
+            }
         }
+        if (found) break;
+    }
+
+    // Si non trouvé, rechercher dans les chemins de mots
+    if (!found) {
+        for (const auto& chemin : MotsPath) {
+            for (size_t j = 0; j < chemin.size(); j++) {
+                if (chemin[j] == lastPosition) {
+                    cheminIndice = extractSubVector(chemin, j);
+                found = true;
+                break;
+                }
+            }
+            if (found) break;
+        }
+    }
+
+    if (found) {
+        labyrinthe.ClearIndice();
+        size_t i = 0;
+
+       if(sausChemins.empty()){
+        if(cheminIndice.size() > 1){
+            labyrinthe.setIndice(cheminIndice[1].first, cheminIndice[1].second);
+        }
+       }
+       else{
+             while (i < cheminIndice.size() && i < sausChemins.size() && cheminIndice[i] == sausChemins[i]) {
+            i++;
+                }
+          if(i < cheminIndice.size()){
+            labyrinthe.setIndice(cheminIndice[i].first, cheminIndice[i].second);
+          }      
+       }
     }
 }

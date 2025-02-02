@@ -25,7 +25,7 @@ public:
     string getSelectedMot();
     void move(int deltaX, int deltaY);
     void ValidPathMot();
-    Labyrinthe getLabyrinthe();
+    Labyrinthe& getLabyrinthe() { return labyrinthe; }
     pair<int, int> getPosition() { return position; }
     int getWin() { return Win; }
     int getScore() { return score; }

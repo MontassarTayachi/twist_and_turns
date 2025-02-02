@@ -42,6 +42,8 @@ public:
     void setEnVisite(int x, int y);
     void setRetour(int x, int y);
     void setIndice(int x, int y);
+    void ClearIndice();
+    vector<vector<Cell>> getMaze() const { return maze; }
    private:
     int width;
     int height;
