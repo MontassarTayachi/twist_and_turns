@@ -1,16 +1,13 @@
 #include "DataSelect.h"
 #include <iostream>
-#include <vector>
 #include <fstream>
 #include <sstream>
-#include <cstdlib>
-#include <ctime>
+#include <random>
 #include <algorithm>
-using namespace std;
 
 // Constructeur
 DataSelect::DataSelect(int Contexte, int longeurMots) {
-    string path;
+    std::string path;
 
     // Définir le chemin du fichier en fonction du contexte
     switch (Contexte) {
@@ -26,54 +23,49 @@ DataSelect::DataSelect(int Contexte, int longeurMots) {
         default: path = "./data/Actors_Theme.csv"; break;
     }
 
-    // Lire les noms depuis le fichier
-    vector<string> noms = readWordsFromFile(path);
+    // Lire les mots depuis le fichier
+    std::vector<std::string> noms = readWordsFromFile(path);
 
-    // Trier les mots par longueur décroissante pour faciliter la sélection
-    sort(noms.begin(), noms.end(), [](const string& a, const string& b) {
-        return a.length() > b.length();
-    });
-
+    // Sélectionner les mots avec randomisation
     SelectData = selectWordsOptimized(noms, longeurMots);
 
     // Ajouter des espaces si la longueur cible n'est pas atteinte
     int currentLength = 0;
-    for (const string& word : SelectData) {
+    for (const std::string& word : SelectData) {
         currentLength += word.length();
     }
 
     while (currentLength < longeurMots) {
         int remaining = longeurMots - currentLength;
 
-        // Ajouter des espaces au hasard aux mots déjà sélectionnés
+        // Ajouter des espaces si nécessaire
         if (!SelectData.empty()) {
             int randomIndex = rand() % SelectData.size();
-            SelectData[randomIndex] += string(min(remaining, 1), ' ');
-            currentLength += min(remaining, 1);
+            SelectData[randomIndex] += std::string(std::min(remaining, 1), ' ');
+            currentLength += std::min(remaining, 1);
         } else {
-            // Si aucun mot n'est sélectionné, ajouter directement des espaces
-            SelectData.push_back(string(remaining, ' '));
+            SelectData.push_back(std::string(remaining, ' '));
             currentLength += remaining;
         }
     }
 }
 
 // Méthode pour lire les mots depuis un fichier CSV
-vector<string> DataSelect::readWordsFromFile(const string &filePath) {
-    vector<string> noms;
-    ifstream file(filePath);
+std::vector<std::string> DataSelect::readWordsFromFile(const std::string &filePath) {
+    std::vector<std::string> noms;
+    std::ifstream file(filePath);
 
     if (!file.is_open()) {
-        cerr << "Erreur : impossible d'ouvrir le fichier " << filePath << endl;
+        std::cerr << "Erreur : impossible d'ouvrir le fichier " << filePath << std::endl;
         return noms;
     }
 
-    string line;
-    while (getline(file, line)) {
-        stringstream ss(line);
-        string nom;
+    std::string line;
+    while (std::getline(file, line)) {
+        std::stringstream ss(line);
+        std::string nom;
         // Lire la première colonne (nom)
-        if (getline(ss, nom, ',')) {
+        if (std::getline(ss, nom, ',')) {
             noms.push_back(nom);
         }
     }
@@ -82,19 +74,25 @@ vector<string> DataSelect::readWordsFromFile(const string &filePath) {
     return noms;
 }
 
-// Méthode optimisée pour sélectionner des mots
-vector<string> DataSelect::selectWordsOptimized(const vector<string> &words, int maxLength) {
-    vector<string> selectedWords;
+// Méthode optimisée pour sélectionner des mots avec randomisation
+std::vector<std::string> DataSelect::selectWordsOptimized(const std::vector<std::string> &words, int maxLength) {
+    std::vector<std::string> shuffledWords = words;
+
+    // Mélanger les mots
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(shuffledWords.begin(), shuffledWords.end(), gen);
+
+    // Sélectionner les mots
+    std::vector<std::string> selectedWords;
     int currentLength = 0;
 
-    for (const string& word : words) {
+    for (const std::string& word : shuffledWords) {
         int wordLength = word.length();
         if (currentLength + wordLength <= maxLength) {
             selectedWords.push_back(word);
             currentLength += wordLength;
         }
-
-        // Stopper si la longueur cible est atteinte
         if (currentLength == maxLength) break;
     }
 
@@ -102,7 +100,7 @@ vector<string> DataSelect::selectWordsOptimized(const vector<string> &words, int
 }
 
 // Méthode pour ajouter un mot manuellement à la sélection
-void DataSelect::addSelectData(string word) {
+void DataSelect::addSelectData(std::string word) {
     SelectData.push_back(word);
 }
 
@@ -110,6 +108,6 @@ void DataSelect::addSelectData(string word) {
 DataSelect::~DataSelect() {}
 
 // Méthode pour récupérer les mots sélectionnés
-vector<string> DataSelect::getSelectData() {
+std::vector<std::string> DataSelect::getSelectData() {
     return SelectData;
 }

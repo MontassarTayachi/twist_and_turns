@@ -328,6 +328,26 @@ void setBackground(const string& color) {
         cout << "\033[42m";} // Vert
         else if (color == "yellow") {
         cout << "\033[43m";} // Jaune
+        else if (color == "cyan") {
+        cout << "\033[46m";} // Cyan
+        else if (color == "magenta") {
+        cout << "\033[45m";} // Magenta
+        else if (color == "gray") {
+        cout << "\033[100m";} // Gris
+        else if (color == "lightgray") {
+        cout << "\033[47m";} // Gris clair
+        else if (color == "lightred") {
+        cout << "\033[101m";} // Rouge clair
+        else if (color == "lightgreen") {
+        cout << "\033[102m";} // Vert clair
+        else if (color == "lightyellow") {
+        cout << "\033[103m";} // Jaune clair
+        else if (color == "lightblue") {
+        cout << "\033[104m";} // Bleu clair
+        else if (color == "lightmagenta") {
+        cout << "\033[105m";} // Magenta clair
+        else if (color == "lightcyan") {
+        cout << "\033[106m";} // Cyan clair
     }
 
 // Fonction pour réinitialiser la couleur
@@ -338,7 +358,7 @@ void Labyrinthe::afficherMatrice() {
         for (size_t i = 0; i < maze.size(); i++) {
             for (size_t j = 0; j < maze[i].size(); j++) {
                 if (maze[i][j] == WALL) {
-                    setBackground("black"); // Mur (fond noir)
+                    setBackground("magenta"); // Mur (fond noir)
                     cout << "   ";           // Deux espaces pour une cellule
                 } else if (maze[i][j] == PATH) {
                     setBackground("white"); // Chemin (fond blanc)

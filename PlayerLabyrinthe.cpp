@@ -173,6 +173,7 @@ std::vector<std::pair<int, int>> extractSubVector(const std::vector<std::pair<in
 }
 
 void PlayerLabyrinthe::afficherIndice() {
+    score -= 5;
     std::vector<std::vector<std::pair<int, int>>> validChemins = labyrinthe.getValidChemins();
     std::vector<std::vector<std::pair<int, int>>> MotsPath = labyrinthe.getCheminMots();
     std::pair<int, int> lastPosition  ;

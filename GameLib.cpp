@@ -16,26 +16,45 @@ void clearScreen() {
 
 int main() {
     int contexte;
-    cout << "Enter the contexte: \n Taper 1 pour Actors Theme . \n  Taper 2 pour Countries Theme . \n Taper 3 pour Famous Monuments Theme . \n Taper 4 pour Films Theme . \n Taper 5 pour Football Players Theme . \n Taper 6 pour Nature Theme . \n Taper 7 pour Singers Theme . \n  Taper 8 pour Space Theme . \n Taper 9 pour Technology Theme . \n ";   
+    cout << "Entrez le contexte : \n";
+    cout << "1 - Actors Theme\n";
+    cout << "2 - Countries Theme\n";
+    cout << "3 - Famous Monuments Theme\n";
+    cout << "4 - Films Theme\n";
+    cout << "5 - Football Players Theme\n";
+    cout << "6 - Nature Theme\n";
+    cout << "7 - Singers Theme\n";
+    cout << "8 - Space Theme\n";
+    cout << "9 - Technology Theme\n";
+    cout << "Votre choix : ";
     cin >> contexte;
-    cout << "Taper Votre Nom : ";
+
+    if (contexte < 1 || contexte > 9) {
+        cout << "Choix invalide. Veuillez relancer le programme.\n";
+        return 1;
+    }
+
+    cout << "Tapez votre nom : ";
     string playerName;
     cin >> playerName;
 
-    PlayerLabyrinthe player(30, 30, contexte, playerName);
+    PlayerLabyrinthe player(20, 20, contexte, playerName);
 
     while (player.getWin() == 0) {
         clearScreen(); // Nettoyer l'écran à chaque itération
         Labyrinthe labyrinthe = player.getLabyrinthe();
         labyrinthe.afficherMatrice();
         cout << "Utilisez les flèches pour vous déplacer, ou les combinaisons pour les mouvements diagonaux :\n";
-        cout << " - Haut gauche (W)\n - Haut droite (E)\n - Bas gauche (Z)\n - Bas droite (C)\n";
+        cout << " - Haut gauche (W)\n";
+        cout << " - Haut droite (E)\n";
+        cout << " - Bas gauche (Z)\n";
+        cout << " - Bas droite (C)\n";
         cout << "Appuyez sur 'Q' pour quitter.\n";
-        cout << "Votre position actuelle est : " << player.getPosition().first << ", " << player.getPosition().second << endl;
-        cout <<"Taper 1 pour valider le mot \n";
-        cout <<"Taper 2 pour afficher un indice \n";
+        cout << "Votre position actuelle : " << player.getPosition().first << ", " << player.getPosition().second << endl;
+        cout << "Tapez 1 pour valider le mot\n";
+        cout << "Tapez 2 pour afficher un indice\n";
         cout << "Score : " << player.getScore() << endl;
-        cout << "Selected Mot : " << player.getSelectedMot() << endl;  
+        cout << "Mot sélectionné : " << player.getSelectedMot() << endl;
         // Capture des touches avec _getch()
         char key = _getch();
         switch (key) {
