@@ -69,8 +69,10 @@ int main() {
         cout <<"Taper 1 pour valider le mot \n";
         cout <<"Taper 2 pour afficher un indice \n";
         cout << "Score : " << player.getScore() << endl;
+
         if(player.getNbIndice() != 0) {
-            cout << "Indice : " << player.getIndice() << endl;
+            string indice = player.getIndice();
+            cout << "Indice : " << indice << endl;
         }
          cout << "Selected Mot : " << player.getSelectedMot() << endl;  
         // Capture des touches avec _getch()
@@ -111,7 +113,7 @@ int main() {
             case 'Q':
                 return 0;
             case '2':
-                cout << player.getIndice() << endl;
+                player.putIndice();
                 break;                
             default:
                 break; // Ignore les autres touches

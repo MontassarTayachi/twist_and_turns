@@ -118,7 +118,6 @@ void Player::ValidPathMot() {
 }
  string Player::getIndice(){
     vector<donne> mots = data.getMots();
-    nb_indice++;
     switch (nb_indice) {
             case 1:
                 score -= 5;

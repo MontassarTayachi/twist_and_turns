@@ -30,6 +30,7 @@ public:
     string getIndice();
     string getSelectedMot();
     string getName() { return name; } 
+    void putIndice(){nb_indice++;cout << nb_indice << endl;}
 private:
     string name;
     int score;
