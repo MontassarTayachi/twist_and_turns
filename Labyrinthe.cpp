@@ -315,13 +315,13 @@ void Labyrinthe::printCheminMots(){
         cout << endl;
     }
 }
-void setBackground(const string& color) {
+void setBackgrounds(const string& color) {
     if (color == "red") {
         cout << "\033[41m"; // Rouge
     } else if (color == "blue") {
         cout << "\033[44m"; // Bleu
     } else if (color == "white") {
-        cout << "\033[47m"; // Blanc
+        cout << "\033[47m\033[30m";// Blanc
     } else if (color == "black") {
         cout << "\033[40m"; // Noir (par défaut)
     }else if (color == "green") {
@@ -351,42 +351,44 @@ void setBackground(const string& color) {
     }
 
 // Fonction pour réinitialiser la couleur
-void resetColor() {
+void resetColors() {
     cout << "\033[0m";
 }
 void Labyrinthe::afficherMatrice() {
+    cout<<"\n" << endl;
         for (size_t i = 0; i < maze.size(); i++) {
+            cout << "    "; // Deux espaces pour l'alignement
             for (size_t j = 0; j < maze[i].size(); j++) {
                 if (maze[i][j] == WALL) {
-                    setBackground("magenta"); // Mur (fond noir)
+                    setBackgrounds("magenta"); // Mur (fond noir)
                     cout << "   ";           // Deux espaces pour une cellule
                 } else if (maze[i][j] == PATH) {
-                    setBackground("white"); // Chemin (fond blanc)
+                    setBackgrounds("white"); // Chemin (fond blanc)
                     cout <<" "<< matrice[i][j]<<" ";           // Deux espaces pour une cellule
                 } else if (maze[i][j] == START) {
-                    setBackground("blue");  // Départ (fond bleu)
+                    setBackgrounds("blue");  // Départ (fond bleu)
                     cout << " A ";           // Afficher "A" pour le départ
                 } else if (maze[i][j] == END) {
-                    setBackground("red");   // Arrivée (fond rouge)
+                    setBackgrounds("red");   // Arrivée (fond rouge)
                     cout << " "<<matrice[i][j]<<" ";           // Afficher "Z" pour l'arrivée
                 } 
                 else if (maze[i][j] == VISITED) {
-                    setBackground("blue"); // Visité (fond vert)
+                    setBackgrounds("blue"); // Visité (fond vert)
                     cout << " " <<matrice[i][j]<<" ";          // Deux espaces pour une cellule
                 } 
                 else if (maze[i][j] == ENCOUR) {
-                    setBackground("green"); // En visite (fond jaune)
+                    setBackgrounds("green"); // En visite (fond jaune)
                     cout << " " <<matrice[i][j]<<" ";           // Deux espaces pour une cellule
                 }
                 else if (maze[i][j] == INDICE) {
-                    setBackground("yellow"); // En visite (fond jaune)
+                    setBackgrounds("yellow"); // En visite (fond jaune)
                     cout << " " <<matrice[i][j]<<" ";           // Deux espaces pour une cellule
                 }
             }
-            resetColor(); // Réinitialiser la couleur après chaque ligne
+            resetColors(); // Réinitialiser la couleur après chaque ligne
             cout << endl; // Passer à la ligne suivante
         }
-        resetColor(); // Réinitialiser la couleur
+        resetColors(); // Réinitialiser la couleur
     }
 
 void Labyrinthe::setVisted(int x, int y) {

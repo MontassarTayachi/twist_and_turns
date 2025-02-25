@@ -16,16 +16,17 @@
 #include "Graph.h"
 using namespace std;
 
-enum Cell {
-    WALL = 0,
-    PATH = 1,
-    START = 2,
-    VISITED = 3,
-    ENCOUR = 4,
-    INDICE=5,
-};
+
 
 class Grille {
+    enum Cell {
+        WALL = 0,
+        PATH = 1,
+        START = 2,
+        VISITED = 3,
+        ENCOUR = 4,
+        INDICE=5,
+    };
 private:
     int Difficulte;
     bool shema_difficulte ; 

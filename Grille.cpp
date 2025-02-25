@@ -240,7 +240,7 @@ void setBackground(const string& color) {
     } else if (color == "blue") {
         cout << "\033[44m"; // Bleu
     } else if (color == "white") {
-        cout << "\033[47m"; // Blanc
+        cout << "\033[47m\033[30m"; // Blanc
     } else if (color == "black") {
         cout << "\033[40m"; // Noir (par défaut)
     }else if (color == "green") {
@@ -254,9 +254,11 @@ void resetColor() {
     cout << "\033[0m";
 }
 void Grille::displayGrille() const {
+    cout << endl;
     for (size_t i = 0; i < grille.size(); i++) {
+        cout<<"  ";
         for (size_t j = 0; j < grille[i].size(); j++) {
-            if (maze[i][j] == WALL) {
+                if (maze[i][j] == WALL) {
                 setBackground("black");
                 cout <<"   "; // Mur
             } else if (maze[i][j] == START) {
