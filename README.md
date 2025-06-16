@@ -1,109 +1,76 @@
-# Jeu de Mots : Labyrinthe et GameWord
+# Labyrinthe de Mots & GameWord
 
-Bienvenue dans le projet du jeu de mots ! Ce projet contient deux jeux principaux :
-1. **Labyrinthe de Mots**
-2. **GameWord**
-
-## Description
+## Description du Projet
+Labyrinthe de Mots et GameWord sont deux jeux de mots passionnants développés en C++ avec une interface graphique. Ces jeux combinent la résolution de casse-têtes linguistiques avec des défis stratégiques.
 
 ### Labyrinthe de Mots
-Un jeu basé sur un labyrinthe où le joueur doit parcourir une grille pour former des mots valides tout en maximisant son score. Le labyrinthe utilise des algorithmes de graphes pour la gestion des déplacements, la validation des mots, et la génération de chemins.
+Un jeu de plateau où les joueurs s'affrontent pour former des mots en reliant des lettres adjacentes. Le jeu inclut des fonctionnalités avancées comme la validation des mots, le calcul des scores, et différents thèmes visuels.
 
 ### GameWord
 Un autre jeu basé sur une grille où les joueurs doivent trouver des mots spécifiques en suivant des règles prédéfinies. Ce jeu exploite des matrices réduites et des algorithmes de traitement des données pour gérer les mots et les chemins.
 
----
+## Captures d'Écran
+
+### Écran d'Accueil
+![Écran d'Accueil](capture/accueil.png)
+
+### Sélection du Mode de Jeu
+![Sélection du Mode de Jeu](capture/selecter%20le%20mode%20de%20jeux.png)
+
+### Sélection du Thème
+![Sélection du Thème](capture/selecter%20le%20theme%20de%20jeux%20.png)
+
+### Interface du Joueur
+![Interface du Joueur](capture/interface%20player.png)
+
+### Écran de Victoire
+![Écran de Victoire](capture/winner%20interface.png)
 
 ## Prérequis
-
 Pour compiler et exécuter ce projet, vous aurez besoin des éléments suivants :
-- **Un compilateur C++** supportant au moins la norme C++11 (par exemple, g++).
-- **Système d'exploitation** : Windows, Linux ou MacOS.
-- **Un terminal ou IDE** permettant d'exécuter des commandes.
-- **Données du jeu** : Téléchargez les données nécessaires à partir de ce [lien Google Drive](https://drive.google.com/drive/folders/1cw_DTk6qgihNFY8EhrVJlMisJIjB32Ka?usp=drive_link) et placez-les dans le dossier `output`.
 
----
+- Un compilateur C++ (comme g++)
+- La bibliothèque graphique SDL2
+- La bibliothèque SDL2_ttf pour la gestion des polices
+- La bibliothèque SDL2_image pour la gestion des images
+- Un terminal ou IDE permettant d'exécuter des commandes
+- Système d'exploitation : Windows, Linux ou MacOS
 
-## Compilation
+## Installation et Compilation
 
-Les fichiers sources nécessaires pour chaque jeu sont fournis. Suivez les commandes ci-dessous pour compiler les jeux.
+1. **Cloner le dépôt** :
+   ```bash
+   git clone https://github.com/MontassarTayachi/twist_and_turns.git
+   cd twist_and_turns
+   ```
 
-### 1. Compilation du Labyrinthe de Mots
-Pour compiler le jeu **Labyrinthe de Mots**, exécutez la commande suivante dans votre terminal :
 
-```bash
-g++ .\DataSelect.cpp .\Labyrinthe.cpp .\Graph.cpp .\GameLib.cpp .\PlayerLabyrinthe.cpp -o .\output\GameLib
-```
+2. **Compiler le projet** :
+   ```bash
+    g++ DataSelect.cpp GameLib.cpp Graph.cpp Grille.cpp Grille_data.cpp Labyrinthe.cpp MatriceReduite.cpp Player.cpp PlayerLabyrinthe.cpp -o /jeu.exe
+     ```
 
-Le fichier exécutable sera généré dans le dossier `output` avec le nom **GameLib**.
+3. **Lancer le jeu** :
+   - Sur Linux/Mac :
+     ```bash
+     ./jeu
+     ```
+   - Sur Windows :
+     ```
+     .\jeu.exe
+     ```
 
----
+## Comment Jouer
 
-### 2. Compilation du jeu GameWord
-Pour compiler le jeu **GameWord**, exécutez la commande suivante dans votre terminal :
+1. Lancez le jeu et sélectionnez votre mode de jeu préféré
+2. Choisissez un thème visuel parmi ceux disponibles
+3. Suivez les instructions à l'écran pour jouer
+4. Formez des mots valides pour marquer des points
+5. Le joueur avec le score le plus élevé à la fin de la partie gagne
 
-```bash
-g++ .\DataSelect.cpp .\Graph.cpp .\GameWord.cpp .\MatriceReduite.cpp .\Grille.cpp .\Player.cpp .\Grille_data.cpp -o .\output\GameWord
-```
-
-Le fichier exécutable sera généré dans le dossier `output` avec le nom **GameWord**.
-
----
-
-## Exécution
-
-Après compilation, vous pouvez exécuter les jeux comme suit :
-
-### 1. Exécution du Labyrinthe de Mots
-```bash
-.\output\GameLib
-```
-
-### 2. Exécution du jeu GameWord
-```bash
-.\output\GameWord
-```
-
----
-
-## Structure du projet
-
-Voici un aperçu des fichiers inclus dans ce projet :
-
-```
-- DataSelect.cpp         : Gestion des données de jeu.
-- Labyrinthe.cpp         : Implémentation du labyrinthe.
-- Graph.cpp              : Gestion des algorithmes de graphes.
-- GameLib.cpp            : Bibliothèque principale pour le Labyrinthe de Mots.
-- PlayerLabyrinthe.cpp   : Gestion du joueur dans le labyrinthe.
-- GameWord.cpp           : Implémentation du jeu GameWord.
-- MatriceReduite.cpp     : Gestion des matrices réduites pour GameWord.
-- Grille.cpp             : Gestion des grilles dans GameWord.
-- Player.cpp             : Gestion des joueurs dans GameWord.
-- Grille_data.cpp        : Données spécifiques pour les grilles.
-- output/                : Dossier où les exécutables seront générés et où placer les données du jeu.
-```
-
----
-
-## Contribution
-
-Les contributions sont les bienvenues ! Si vous souhaitez apporter des améliorations ou corriger des bugs, suivez ces étapes :
-1. Forkez ce projet.
-2. Créez une branche pour vos modifications (`git checkout -b feature/nom-fonctionnalite`).
-3. Faites vos changements et effectuez un commit (`git commit -m "Ajout d'une nouvelle fonctionnalité"`).
-4. Poussez la branche (`git push origin feature/nom-fonctionnalite`).
-5. Créez une pull request.
-
----
 
 ## Remerciements
 
-Merci de votre intérêt pour ce projet ! Si vous avez des questions ou des suggestions, n'hésitez pas à nous contacter.
-
----
-
-## Licence
-
-Ce projet est sous licence MIT. Veuillez consulter le fichier `LICENSE` pour plus d'informations.
-
+- Équipe de développement
+- Contributeurs
+- Bibliothèques tierces utilisées
