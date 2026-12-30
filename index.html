@@ -4,36 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Labyrinthe de Mots & GameWord - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d3b2e'/%3E%3Cpath d='M8 44V20h7l7 12 7-12h7v24' fill='none' stroke='%23eef2ea' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 20h18M49 20v24' fill='none' stroke='%23e0b04a' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d3b2e">
+<style>
+/* ===== Design system "the board" — tokens shared with montassartayachi.me ===== */
+:root {
+  --mask: #0d3b2e; --mask-deep: #0a2f25; --mask-raised: #114636;
+  --trace: #2f6b55; --silk: #eef2ea; --silk-dim: #a7c0b3;
+  --pad: #e0b04a; --pad-soft: #f0cf86; --fault: #f2a08e; --on-pad: #0a2f25;
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--mask);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--trace) 55%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--silk); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 800; line-height: .92; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h3 { font-size: 1.5rem; }
+p { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+button, input, select, textarea { font-family: inherit; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { background: var(--mask); color: var(--silk); border: 1px solid var(--trace); border-radius: .25rem; }
+@media (max-width: 640px) { table { display: block; max-width: 100%; overflow-x: auto; } code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; } }
+::selection { background: var(--pad); color: var(--on-pad); }
+:focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
+.board-bar { border-bottom: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask); width: 100%; }
+.board-bar > div, .board-foot > div { box-sizing: border-box; width: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.board-bar > div { min-height: 4rem; }
+.board-bar .board-name { font: 700 1.5rem/1 var(--display); letter-spacing: -0.025em; color: var(--silk); text-decoration: none; }
+.board-bar .board-name:hover { color: var(--pad); }
+.board-foot { border-top: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask-deep); width: 100%; position: relative; z-index: 1; text-align: left; }
+.board-foot > div { padding-block: 2rem; font: 400 .875rem/1.6 var(--sans); color: var(--silk-dim); }
+.board-foot a { display: inline-block; padding: .5rem 0; margin-left: 1.5rem; color: var(--silk); text-decoration: underline; text-decoration-color: var(--trace); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.board-foot a:first-child { margin-left: 0; }
+.board-foot a:hover { color: var(--pad); text-decoration-color: var(--pad); }
+@media (min-width: 768px) { .board-bar > div, .board-foot > div { padding-inline: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print {
+  :root { --mask: #fff; --mask-deep: #fff; --mask-raised: #f3f5f2; --trace: #9db3a9; --silk: #14211c; --silk-dim: #41534b; --pad: #7a5a12; --pad-soft: #7a5a12; --fault: #a03a24; --on-pad: #fff; color-scheme: light; }
+  body { background-image: none; }
+  .board-bar, .board-foot { display: none; }
+}
+/* ===== Page styles ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary-color: #667eea;
-            --primary-dark: #5a6fd8;
-            --secondary-color: #764ba2;
-            --accent-color: #f093fb;
-            --text-color: #2d3748;
-            --text-light: #718096;
-            --bg-color: #f7fafc;
-            --white: #ffffff;
-            --shadow: 0 10px 25px rgba(0,0,0,0.1);
-            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
-            --border-radius: 15px;
-            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            --gradient-light: linear-gradient(135deg, #f093fb, #f5576c);
-        }
-
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: var(--sans);
             line-height: 1.6;
-            color: var(--text-color);
-            background: var(--bg-color);
+            color: var(--silk);
+            background-color: var(--mask);
             overflow-x: hidden;
         }
 
@@ -42,9 +78,9 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--mask-deep);
+            backdrop-filter: none;
+            border-bottom: 1px solid var(--trace);
             z-index: 1000;
             padding: 1rem 0;
             transition: all 0.3s ease;
@@ -62,10 +98,7 @@
         .logo {
             font-size: 1.5rem;
             font-weight: 700;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-text-fill-color: currentcolor; color: var(--silk);
         }
 
         .nav-links {
@@ -77,14 +110,14 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-color);
+            color: var(--silk);
             font-weight: 500;
             transition: color 0.3s ease;
             position: relative;
         }
 
         .nav-links a:hover {
-            color: var(--primary-color);
+            color: var(--pad);
         }
 
         .nav-links a::after {
@@ -94,7 +127,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--gradient);
+            background: var(--pad);
             transition: width 0.3s ease;
         }
 
@@ -107,11 +140,11 @@
         }
 
         .lang-btn {
-            background: var(--gradient);
-            color: var(--white);
+            background: var(--pad);
+            color: var(--on-pad);
             border: none;
             padding: 0.5rem 1rem;
-            border-radius: 25px;
+            border-radius: .25rem;
             cursor: pointer;
             font-weight: 500;
             transition: all 0.3s ease;
@@ -122,13 +155,13 @@
 
         .lang-btn:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow);
+            box-shadow: none;
         }
 
         /* Hero Section */
         .hero {
-            background: var(--gradient);
-            color: var(--white);
+            background: var(--mask-deep);
+            color: var(--silk);
             padding: 8rem 0 4rem;
             text-align: center;
             position: relative;
@@ -142,7 +175,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="white" opacity="0.1"/><circle cx="80" cy="80" r="1" fill="white" opacity="0.1"/><circle cx="40" cy="60" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="var(--mask-deep)" opacity="0.1"/><circle cx="80" cy="80" r="1" fill="var(--mask-deep)" opacity="0.1"/><circle cx="40" cy="60" r="1" fill="var(--mask-deep)" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
             opacity: 0.3;
         }
 
@@ -189,7 +222,7 @@
         .btn {
             padding: 1rem 2rem;
             border: none;
-            border-radius: var(--border-radius);
+            border-radius: .25rem;
             font-weight: 600;
             text-decoration: none;
             display: inline-flex;
@@ -200,19 +233,19 @@
         }
 
         .btn-primary {
-            background: var(--white);
-            color: var(--primary-color);
+            background: var(--pad);
+            color: var(--on-pad);
         }
 
         .btn-secondary {
             background: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
+            color: var(--silk);
+            border: 2px solid var(--trace);
         }
 
         .btn:hover {
             transform: translateY(-3px);
-            box-shadow: var(--shadow-hover);
+            box-shadow: none;
         }
 
         /* Container */
@@ -232,10 +265,7 @@
             font-weight: 700;
             text-align: center;
             margin-bottom: 3rem;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-text-fill-color: currentcolor; color: var(--silk);
         }
 
         /* About Section */
@@ -247,23 +277,23 @@
         }
 
         .about-card {
-            background: var(--white);
+            background: var(--mask-deep);
             padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
+            border-radius: .25rem;
+            box-shadow: none;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-top: 4px solid var(--primary-color);
+            border-top: 4px solid var(--pad);
         }
 
         .about-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
+            box-shadow: none;
         }
 
         .about-card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
-            color: var(--primary-color);
+            color: var(--silk);
         }
 
         /* Tech Stack */
@@ -274,26 +304,23 @@
         }
 
         .tech-item {
-            background: var(--white);
+            background: transparent;
             padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
+            border-radius: .25rem;
+            box-shadow: none;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.3s ease; border: 1px solid var(--trace);
         }
 
         .tech-item:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
+            box-shadow: none;
         }
 
         .tech-icon {
             font-size: 3rem;
             margin-bottom: 1rem;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-text-fill-color: currentcolor; color: var(--silk);
         }
 
         /* Gallery */
@@ -304,16 +331,16 @@
         }
 
         .gallery-item {
-            background: var(--white);
-            border-radius: var(--border-radius);
+            background: var(--mask-deep);
+            border-radius: .25rem;
             overflow: hidden;
-            box-shadow: var(--shadow);
+            box-shadow: none;
             transition: all 0.3s ease;
         }
 
         .gallery-item:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
+            box-shadow: none;
         }
 
         .gallery-item img {
@@ -331,25 +358,25 @@
             padding: 1.5rem;
             text-align: center;
             font-weight: 500;
-            color: var(--text-color);
+            color: var(--silk);
         }
 
         /* Installation Section */
         .installation {
-            background: var(--white);
-            border-radius: var(--border-radius);
+            background: var(--mask-deep);
+            border-radius: .25rem;
             padding: 2rem;
-            box-shadow: var(--shadow);
+            box-shadow: none;
         }
 
         .code-block {
-            background: #2d3748;
-            color: #e2e8f0;
+            background: var(--mask-raised);
+            color: var(--silk);
             padding: 1.5rem;
-            border-radius: 10px;
+            border-radius: .25rem;
             margin: 1rem 0;
             overflow-x: auto;
-            font-family: 'Courier New', monospace;
+            font-family: var(--mono);
             position: relative;
         }
 
@@ -359,33 +386,33 @@
             top: 0.5rem;
             right: 1rem;
             font-size: 0.8rem;
-            color: #a0aec0;
+            color: var(--silk-dim);
             text-transform: uppercase;
         }
 
         /* Credits */
         .credits {
             text-align: center;
-            background: var(--white);
-            border-radius: var(--border-radius);
+            background: var(--mask-deep);
+            border-radius: .25rem;
             padding: 2rem;
-            box-shadow: var(--shadow);
+            box-shadow: none;
         }
 
         .author {
             display: inline-block;
             margin: 0.5rem;
             padding: 0.5rem 1rem;
-            background: var(--gradient);
-            color: var(--white);
-            border-radius: 25px;
+            background: var(--mask-raised);
+            color: var(--silk);
+            border-radius: .25rem;
             font-weight: 500;
         }
 
         /* Footer */
         .footer {
-            background: var(--gradient);
-            color: var(--white);
+            background: var(--mask-deep);
+            color: var(--silk);
             text-align: center;
             padding: 2rem 0;
             margin-top: 4rem;
@@ -443,7 +470,8 @@
         .hidden {
             display: none;
         }
-    </style>
+    
+</style>
 </head>
 <body>
     <!-- Header -->
@@ -531,10 +559,10 @@
                         pour former des mots valides. Le score est calculé en fonction de la longueur et de la 
                         validité des mots formés.
                     </p>
-                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
-                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> <span data-translate="feature-grid">Grille interactive de lettres</span></li>
-                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> <span data-translate="feature-validation">Validation automatique des mots</span></li>
-                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> <span data-translate="feature-score">Système de score avancé</span></li>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem">
+                        <li><i class="fas fa-check" style="color: var(--pad); margin-right: 0.5rem"></i> <span data-translate="feature-grid">Grille interactive de lettres</span></li>
+                        <li><i class="fas fa-check" style="color: var(--pad); margin-right: 0.5rem"></i> <span data-translate="feature-validation">Validation automatique des mots</span></li>
+                        <li><i class="fas fa-check" style="color: var(--pad); margin-right: 0.5rem"></i> <span data-translate="feature-score">Système de score avancé</span></li>
                     </ul>
                 </div>
                 <div class="about-card">
@@ -544,10 +572,10 @@
                         uniques autour de la formation de mots. Chaque niveau présente des contraintes différentes 
                         et des objectifs spécifiques.
                     </p>
-                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
-                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> <span data-translate="feature-algorithms">Algorithmes de parcours optimisés</span></li>
-                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> <span data-translate="feature-matrices">Matrices réduites dynamiques</span></li>
-                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> <span data-translate="feature-challenges">Défis progressifs</span></li>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem">
+                        <li><i class="fas fa-check" style="color: var(--pad); margin-right: 0.5rem"></i> <span data-translate="feature-algorithms">Algorithmes de parcours optimisés</span></li>
+                        <li><i class="fas fa-check" style="color: var(--pad); margin-right: 0.5rem"></i> <span data-translate="feature-matrices">Matrices réduites dynamiques</span></li>
+                        <li><i class="fas fa-check" style="color: var(--pad); margin-right: 0.5rem"></i> <span data-translate="feature-challenges">Défis progressifs</span></li>
                     </ul>
                 </div>
             </div>
@@ -555,7 +583,7 @@
     </section>
 
     <!-- Gallery Section -->
-    <section id="gallery" class="section" style="background: var(--bg-color);">
+    <section id="gallery" class="section" style="background: var(--mask-raised)">
         <div class="container">
             <h2 class="section-title" data-translate="gallery-title">Galerie de captures</h2>
             <div class="gallery">
@@ -621,7 +649,7 @@
     </section>
 
     <!-- Installation Section -->
-    <section id="installation" class="section" style="background: var(--bg-color);">
+    <section id="installation" class="section" style="background: var(--mask-raised)">
         <div class="container">
             <h2 class="section-title" data-translate="installation-title">Installation</h2>
             <div class="installation">
@@ -638,8 +666,8 @@ g++ DataSelect.cpp GameLib.cpp Graph.cpp Grille.cpp Grille_data.cpp Labyrinthe.c
                 <div class="code-block" data-lang="bash">
 ./jeu.exe</div>
 
-                <div style="margin-top: 2rem; padding: 1rem; background: #e6fffa; border-left: 4px solid #38b2ac; border-radius: 5px;">
-                    <strong><i class="fas fa-info-circle" style="color: #38b2ac;"></i> <span data-translate="note">Note :</span></strong>
+                <div style="margin-top: 2rem; padding: 1rem; background: var(--mask-raised); border-left: 4px solid var(--pad); border-radius: .25rem">
+                    <strong><i class="fas fa-info-circle" style="color: var(--pad)"></i> <span data-translate="note">Note :</span></strong>
                     <span data-translate="note-text">Assurez-vous d'avoir SDL2 et ses extensions installées sur votre système avant la compilation.</span>
                 </div>
             </div>
@@ -651,13 +679,13 @@ g++ DataSelect.cpp GameLib.cpp Graph.cpp Grille.cpp Grille_data.cpp Labyrinthe.c
         <div class="container">
             <h2 class="section-title" data-translate="credits-title">Crédits</h2>
             <div class="credits">
-                <h3 style="margin-bottom: 1rem;" data-translate="development-team">Équipe de développement</h3>
+                <h3 style="margin-bottom: 1rem" data-translate="development-team">Équipe de développement</h3>
                 <div>
                     <span class="author">Montassar Tayachi</span>
                     <span class="author">Sofien Gharbi</span>
                     <span class="author">Yacine Hammami</span>
                 </div>
-                <p style="margin-top: 2rem; color: var(--text-light);" data-translate="academic-context">
+                <p style="margin-top: 2rem; color: var(--silk-dim)" data-translate="academic-context">
                     Projet réalisé dans le cadre du cours de Mini Projet Algorithme<br>
                     1ère année du cycle d'Ingénierie Informatique - Classe 1ING4<br>
                     Année universitaire 2024/2025
@@ -670,9 +698,9 @@ g++ DataSelect.cpp GameLib.cpp Graph.cpp Grille.cpp Grille_data.cpp Labyrinthe.c
     <footer class="footer">
         <div class="container">
             <p>&copy; 2024 Labyrinthe de Mots & GameWord. <span data-translate="footer-rights">Tous droits réservés.</span></p>
-            <p style="margin-top: 0.5rem; opacity: 0.8;">
+            <p style="margin-top: 0.5rem; opacity: 0.8">
                 <i class="fab fa-github"></i>
-                <a href="https://github.com/MontassarTayachi/twist_and_turns" style="color: var(--white); text-decoration: none;" target="_blank">
+                <a href="https://github.com/MontassarTayachi/twist_and_turns" style="color: var(--silk); text-decoration: none" target="_blank">
                     GitHub Repository
                 </a>
             </p>
@@ -827,10 +855,10 @@ g++ DataSelect.cpp GameLib.cpp Graph.cpp Grille.cpp Grille_data.cpp Labyrinthe.c
         window.addEventListener('scroll', () => {
             const header = document.querySelector('.header');
             if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+                header.style.background = 'var(--mask)';
+                header.style.boxShadow = 'none';
             } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.background = 'var(--mask)';
                 header.style.boxShadow = 'none';
             }
         });
@@ -919,5 +947,6 @@ g++ DataSelect.cpp GameLib.cpp Graph.cpp Grille.cpp Grille_data.cpp Labyrinthe.c
         `;
         document.head.appendChild(style);
     </script>
+<div class="board-foot" role="contentinfo"><div><span>Montassar Tayachi</span><span><a href="https://montassartayachi.me/#projects">Tous les projets</a><a href="https://github.com/MontassarTayachi/twist_and_turns">Code source</a></span></div></div>
 </body>
 </html>
